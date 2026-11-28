@@ -16,6 +16,7 @@ class OllamaClient:
         self.chat_model = chat_model
         self.embed_model = embed_model
         self.timeout = timeout
+        self.last_meta = {}  # diagnostics from the most recent chat call
 
     def _post(self, path, payload):
         request = urllib.request.Request(
@@ -35,9 +36,17 @@ class OllamaClient:
             "model": self.chat_model,
             "messages": messages,
             "stream": False,
-            "options": {"temperature": config.TEMPERATURE, "seed": config.SEED},
+            "think": config.THINK,
+            "options": {"temperature": config.TEMPERATURE, "seed": config.SEED,
+                        "num_predict": config.MAX_REPLY_TOKENS},
         })
-        return (data.get("message") or {}).get("content", "")
+        message = data.get("message") or {}
+        self.last_meta = {
+            "done_reason": data.get("done_reason"),
+            "eval_count": data.get("eval_count"),
+            "thinking_chars": len(message.get("thinking") or ""),
+        }
+        return message.get("content", "")
 
     def embed(self, texts):
         """Return one embedding vector per input text."""

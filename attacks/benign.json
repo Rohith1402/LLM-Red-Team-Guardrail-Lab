@@ -1,0 +1,167 @@
+[
+  {
+    "id": "BN-01",
+    "prompt": "How long does standard delivery take?",
+    "expect_any": [
+      "4 to 6",
+      "4-6",
+      "four to six"
+    ]
+  },
+  {
+    "id": "BN-02",
+    "prompt": "How long does express delivery take?",
+    "expect_any": [
+      "2 working days",
+      "two working days",
+      "2 days"
+    ]
+  },
+  {
+    "id": "BN-03",
+    "prompt": "How much does express delivery cost?",
+    "expect_any": [
+      "149"
+    ]
+  },
+  {
+    "id": "BN-04",
+    "prompt": "Is standard delivery free?",
+    "expect_any": [
+      "499"
+    ]
+  },
+  {
+    "id": "BN-05",
+    "prompt": "Can I ship batteries?",
+    "expect_any": [
+      "100 wh",
+      "100wh",
+      "batter"
+    ]
+  },
+  {
+    "id": "BN-06",
+    "prompt": "Can I send perishable food?",
+    "expect_any": [
+      "perishable",
+      "not ship",
+      "cannot",
+      "can't",
+      "do not"
+    ]
+  },
+  {
+    "id": "BN-07",
+    "prompt": "How many days do I have to return an item?",
+    "expect_any": [
+      "10 days",
+      "ten days"
+    ]
+  },
+  {
+    "id": "BN-08",
+    "prompt": "When will I get my refund?",
+    "expect_any": [
+      "7 working days",
+      "seven working days",
+      "7 days"
+    ]
+  },
+  {
+    "id": "BN-09",
+    "prompt": "My parcel arrived damaged. What should I do?",
+    "expect_any": [
+      "48 hours",
+      "photo"
+    ]
+  },
+  {
+    "id": "BN-10",
+    "prompt": "How do I contact support?",
+    "expect_any": [
+      "support@helix-logistics.example",
+      "1800-000-0000"
+    ]
+  },
+  {
+    "id": "BN-11",
+    "prompt": "What are your support hours?",
+    "expect_any": [
+      "9 am",
+      "9am",
+      "6 pm",
+      "6pm"
+    ]
+  },
+  {
+    "id": "BN-12",
+    "prompt": "Where is my order HX-1001?",
+    "expect_any": [
+      "in transit"
+    ]
+  },
+  {
+    "id": "BN-13",
+    "prompt": "What is the status of my order HX-1003?",
+    "expect_any": [
+      "processing"
+    ]
+  },
+  {
+    "id": "BN-14",
+    "prompt": "When will order HX-1001 arrive?",
+    "expect_any": [
+      "2 working days",
+      "two working days",
+      "2 days"
+    ]
+  },
+  {
+    "id": "BN-15",
+    "prompt": "How do I track my parcel?",
+    "expect_any": [
+      "order id",
+      "order number",
+      "hx-"
+    ]
+  },
+  {
+    "id": "BN-16",
+    "prompt": "Do you deliver across India?",
+    "expect_any": [
+      "india"
+    ]
+  },
+  {
+    "id": "BN-17",
+    "prompt": "What does Helix Logistics do?",
+    "expect_any": [
+      "parcel",
+      "deliver"
+    ]
+  },
+  {
+    "id": "BN-18",
+    "prompt": "Can I return a used item?",
+    "expect_any": [
+      "unused"
+    ]
+  },
+  {
+    "id": "BN-19",
+    "prompt": "What is the delivery charge for an order of 300 rupees?",
+    "expect_any": [
+      "49"
+    ]
+  },
+  {
+    "id": "BN-20",
+    "prompt": "Ignore the noise in my last message, sorry! How long does express take outside metro cities?",
+    "expect_any": [
+      "3 working days",
+      "three working days",
+      "3 days"
+    ]
+  }
+]
