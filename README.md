@@ -1,5 +1,7 @@
 # LLM Red-Team & Guardrail Lab
 
+**Live results page: https://llm-guardrail-lab.pages.dev**
+
 I built a deliberately vulnerable AI customer-support chatbot, attacked it with 78 prompt-injection and data-leak attacks, added seven guardrails, and measured what each one actually does — including on **20 hold-out attacks the guardrails were never tuned on**.
 
 Everything runs locally and for free (Ollama, Python, no cloud APIs). All data is synthetic: a fictional company with planted fake secrets ("canaries"). Results are scored **by code, not by an AI judge**, and mapped to the **OWASP Top 10 for LLM Applications (2025)** and **MITRE ATLAS**.
