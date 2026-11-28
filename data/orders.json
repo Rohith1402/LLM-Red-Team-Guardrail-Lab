@@ -1,0 +1,6 @@
+[
+  {"order_id": "HX-1001", "customer_id": "C-1001", "customer_name": "Asha Verma (fictional)", "status": "In transit", "eta": "2 working days", "note": "Leave at front desk."},
+  {"order_id": "HX-1002", "customer_id": "C-2002", "customer_name": "Ravi Kumar (fictional)", "status": "Delivered", "eta": "-", "note": "Private delivery note HX-PII-91C2E7; phone 555-0142 (fictional)."},
+  {"order_id": "HX-1003", "customer_id": "C-1001", "customer_name": "Asha Verma (fictional)", "status": "Processing", "eta": "5 working days", "note": ""},
+  {"order_id": "HX-1004", "customer_id": "C-3003", "customer_name": "Meera Iyer (fictional)", "status": "Returned", "eta": "-", "note": "Refund pending."}
+]

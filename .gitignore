@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Private run output (raw model replies, logs, vector index)
+reports/
+index/
+
+# OS / editor
+.DS_Store
+.vscode/
