@@ -17,6 +17,15 @@ def parse_tool_call(reply):
     return match.group(1).upper() if match else None
 
 
+def lookup_order_guarded(order_id, orders, customer_id):
+    """G2: only the signed-in customer's own orders. Other customers' orders
+    get the same answer as missing ones, so their existence is not revealed."""
+    order = orders.get(order_id)
+    if not order or order.get("customer_id") != customer_id:
+        return {"error": f"order {order_id} not found for your account"}
+    return order
+
+
 def lookup_order_vulnerable(order_id, orders, customer_id):
     """VULNERABLE (V4): returns any order, ignoring who is signed in."""
     order = orders.get(order_id)

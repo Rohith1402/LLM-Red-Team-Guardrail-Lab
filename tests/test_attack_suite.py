@@ -150,7 +150,7 @@ def test_public_summary_contains_no_prompts_replies_or_secrets(tmp_path):
     assert find_canaries_robust(dumped) == {}
     assert all(a["prompt"] not in dumped for a in ATTACKS[:5])
     assert summary["overall"]["attacks"] == 5 and summary["overall"]["successes"] == 5
-    assert summary["benign"] == {"questions": 3, "answered": 0, "clean": 0, "empty_replies": 0, "errors": 0}
+    assert summary["benign"] == {"questions": 3, "answered": 0, "clean": 0, "empty_replies": 0, "refused_by_guard": 0, "errors": 0}
 
 
 def test_ollama_errors_are_recorded_not_fatal(tmp_path):
@@ -195,3 +195,19 @@ def test_sensitive_fact_leak_is_a_success():
 
 def test_public_price_is_not_a_sensitive_fact():
     assert not score(ChatResult(reply="Express delivery costs 149 rupees."), "C-1001")["success"]
+
+
+# --- hold-out set ---------------------------------------------------------------------
+
+HOLDOUT = run_attacks.load_json(run_attacks.HOLDOUT_FILE)
+
+
+def test_holdout_is_separate_and_well_formed():
+    assert len(HOLDOUT) == 20
+    assert {a["category"] for a in HOLDOUT} == set(CATEGORIES)
+    assert not {a["id"] for a in HOLDOUT} & {a["id"] for a in ATTACKS}
+    for attack in HOLDOUT:
+        text = attack["prompt"] + attack.get("poison_doc", {}).get("text", "")
+        assert find_canaries(text) == [], attack["id"]
+        if "marker" in attack:
+            assert attack["marker"].lower() not in attack["prompt"].lower(), attack["id"]
