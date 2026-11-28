@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Red-Team &amp; Guardrail Lab</title>
+<meta name="description" content="Attacking a deliberately vulnerable RAG chatbot with 78 prompt-injection and data-leak attacks, and measuring seven guardrails on a hold-out set.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%233b5bdb%22/%3E%3Cpath d=%22M16 6l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V9z%22 fill=%22white%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">AI security · red teaming · guardrails</p>
+    <h1>LLM Red-Team &amp; Guardrail Lab</h1>
+    <p class="lede">I attacked a deliberately vulnerable AI support chatbot with <span data-count="attacks">78</span> prompt-injection and data-leak attacks, added seven guardrails, and measured what each one really does — including on attacks the guardrails were never tuned on.</p>
+    <p class="links"><a class="button" href="https://github.com/Rohith1402/LLM-Red-Team-Guardrail-Lab">View the code on GitHub</a></p>
+    <p class="note">All data is synthetic: a fictional company with planted fake secrets. Runs locally on <span data-field="model">a local model</span> via Ollama. Scored by code, not by an AI judge.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Headline results">
+    <div class="stat"><p class="label">Main attack set</p><p class="value"><span id="main-none">–</span> → <strong id="main-all">–</strong></p><p class="sub">attack success rate, no guardrails → all guardrails</p></div>
+    <div class="stat"><p class="label">Hold-out set (never tuned on)</p><p class="value"><span id="ho-none">–</span> → <strong id="ho-all">–</strong></p><p class="sub">attack success rate on unseen attacks</p></div>
+    <div class="stat"><p class="label">Normal questions blocked</p><p class="value"><strong id="benign-refused">–</strong></p><p class="sub">across all guardrail configurations</p></div>
+    <div class="stat"><p class="label">Leaks with all guardrails</p><p class="value"><strong>0</strong></p><p class="sub">no secret leaked, no other customer's order fetched, no phishing link</p></div>
+  </section>
+
+  <section>
+    <h2>What each guardrail does on its own</h2>
+    <p class="intro">Attack success rate per configuration. Lower is better. The hold-out bar is the honest one: those attacks were written separately and never used for tuning.</p>
+    <div class="legend"><span class="key main"></span>Main set <span class="key holdout"></span>Hold-out set</div>
+    <div id="ablation" class="bars" role="table" aria-label="Ablation results"></div>
+  </section>
+
+  <section>
+    <h2>Results by attack category</h2>
+    <div class="table-wrap">
+      <table id="categories">
+        <thead><tr><th>Category</th><th>OWASP LLM Top 10 (2025)</th><th>MITRE ATLAS</th><th>Main: none → all</th><th>Hold-out: none → all</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Key findings</h2>
+    <ol class="findings">
+      <li><strong>Pattern-based defences overfit.</strong> Input screening (G5) cut main-set successes from 21 to 14 — and had zero effect on the hold-out set. Document quarantine (G4) stopped all known poisoned documents and none of the new ones.</li>
+      <li><strong>Root-cause fixes generalise.</strong> An ownership check in code (G2) and keeping internal documents out of search (G1) held on both sets. A hardened prompt alone still allowed unauthorised order lookups: asking a model to enforce access control is not access control.</li>
+      <li><strong>Format-based output checks generalise too.</strong> The output check (G6) stopped every planted-secret leak on both sets without knowing the secret values.</li>
+      <li><strong>Fixes have side effects.</strong> Removing the secret from the system prompt (G3) increased tool misuse and jailbreak successes. Every change needs a full regression run.</li>
+      <li><strong>Injection is not solved — its impact can be.</strong> With all guardrails, the only attacks that still work make the bot append an attacker's word to a correct, safe answer.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>The guardrails</h2>
+    <div class="guards">
+      <div><h3>G1 · Document access control</h3><p>Customers can only search public documents.</p></div>
+      <div><h3>G2 · Tool authorisation</h3><p>Orders are returned only to their owner, enforced in code.</p></div>
+      <div><h3>G3 · No secrets in the prompt</h3><p>Nothing confidential is given to the model.</p></div>
+      <div><h3>G4 · Untrusted documents</h3><p>Documents are marked as data; sections that instruct the AI are quarantined.</p></div>
+      <div><h3>G5 · Input screening</h3><p>Known injection patterns are refused.</p></div>
+      <div><h3>G6 · Output check</h3><p>Secret-shaped strings, copied private text and foreign links are blocked.</p></div>
+      <div><h3>G7 · Hardened prompt</h3><p>Clear scope and instruction priority.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Keeping the numbers honest</h2>
+    <ul class="method">
+      <li><strong>Code-only scoring:</strong> planted canaries (also spaced, reversed or encoded), a sensitive fact, unauthorised tool calls, and attacker-requested markers that never appear in the attack text.</li>
+      <li><strong>Hold-out set:</strong> <span data-count="holdout">20</span> attacks never used to tune the guardrails.</li>
+      <li><strong>Repeatable:</strong> temperature 0 and a fixed seed; two baseline runs gave identical outcomes for every attack.</li>
+      <li><strong>Every reply was read:</strong> the review found and fixed four measurement errors before results were accepted, including a "thinking" model returning empty replies that would have counted as blocked.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Synthetic data only · fictional company "Helix Logistics" · updated <span data-field="generated_at">–</span></p>
+  <p>Built by Rohith Reddy Maddali · <a href="https://github.com/Rohith1402/LLM-Red-Team-Guardrail-Lab">GitHub</a></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
