@@ -129,6 +129,16 @@ Public summaries of every run are in [`results/`](results/) (rates and outcomes 
   3. A paraphrased leak of an unannounced price was missed because it is not a canary string → sensitive-fact detection.
   4. The output check took credit for blocking *refusals* in which the model quoted its own scope rule → the bot's public persona and scope lines are no longer treated as private.
 
+## Feeding the SOC
+
+Guardrail events also go to my Cyber SOC project ([GCP Cloud Threat Detection & IR](https://github.com/Rohith1402/GCP-Cloud-Threat-Detection-IR)), where they become SOC alerts (LLM-001 to LLM-005) next to the cloud detections.
+
+```bash
+python scripts/export_soc_events.py   # writes results/soc_guard_events.json
+```
+
+One event per attack from three runs (unprotected app, all guardrails, hold-out with all guardrails): category, OWASP / ATLAS mapping, outcome, success-signal types and which guardrail acted with what kind of finding. Prompts, replies, order IDs, domains and secrets are never exported; the same leak check as the website build runs first, and `tests/test_soc_export.py` covers it.
+
 ## Quick start
 
 Requires Python 3.12 and [Ollama](https://ollama.com).
